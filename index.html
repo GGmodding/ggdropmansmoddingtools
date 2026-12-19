@@ -503,6 +503,94 @@
       box-shadow: 0 10px 28px rgba(88, 101, 242, 0.38);
     }
 
+    /* —— Custom OSRS —— */
+    .osrs {
+      --osrs: #7bd36a;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 22px;
+      padding: 22px 20px;
+      border-radius: 10px;
+      border: 2px solid rgba(123, 211, 106, 0.45);
+      background:
+        linear-gradient(135deg, rgba(123, 211, 106, 0.16), transparent 52%),
+        rgba(14, 18, 26, 0.9);
+    }
+    .osrs__badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(123, 211, 106, 0.6);
+      color: var(--osrs);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .osrs__intro { display: flex; flex-direction: column; gap: 12px; }
+    .osrs__lead { font-size: 1rem; line-height: 1.5; color: rgba(255, 255, 255, 0.8); }
+    .osrs__features {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+    }
+    .osrs__features li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .osrs__features li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.5em;
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--osrs);
+    }
+    .osrs__features strong { color: #fff; font-weight: 700; }
+    .osrs__side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .osrs__side h3 { font-family: var(--font-display); font-size: 1.05rem; color: #fff; letter-spacing: 0.03em; }
+    .osrs__side p { font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.62); }
+    .osrs__btn {
+      justify-content: center;
+      border-color: rgba(123, 211, 106, 0.8);
+      background: linear-gradient(180deg, rgba(123, 211, 106, 0.34), rgba(60, 140, 50, 0.18));
+      cursor: pointer;
+    }
+    .osrs__btn:hover {
+      border-color: #b5f5a6;
+      background: linear-gradient(180deg, rgba(123, 211, 106, 0.48), rgba(60, 140, 50, 0.26));
+    }
+    .osrs__link {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--osrs);
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .osrs-steps { margin: 4px 0 0; padding-left: 1.3rem; display: grid; gap: 8px; color: rgba(255, 255, 255, 0.75); line-height: 1.45; }
+    .osrs-steps a { color: var(--osrs, #7bd36a); }
+    .osrs-modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
     /* —— Sections —— */
     .hud-section {
       display: flex;
@@ -516,6 +604,7 @@
     .hud-section:nth-of-type(2) { animation-delay: 0.22s; }
     .hud-section:nth-of-type(3) { animation-delay: 0.32s; }
     .hud-section:nth-of-type(4) { animation-delay: 0.42s; }
+    .hud-section:nth-of-type(5) { animation-delay: 0.52s; }
 
     .hud-section__head {
       display: flex;
@@ -974,6 +1063,8 @@
       .hero { min-height: auto; padding-top: 88px; }
       .tools-tab { min-width: 0; flex: 1 1 calc(50% - 6px); font-size: 0.85rem; padding: 0.65rem 0.5rem; }
       .visitors { grid-template-columns: 1fr; }
+      .osrs { grid-template-columns: 1fr; }
+      .osrs__features { grid-template-columns: 1fr; }
       .visitors-form__row { grid-template-columns: 1fr; }
       .visitor-count {
         left: 10px;
@@ -1009,6 +1100,7 @@
       <div class="hero__links">
         <a class="hero__cta" href="#tools">Browse tools <span aria-hidden="true">↓</span></a>
         <a class="hero__link" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">Join Discord</a>
+        <a class="hero__link" href="#custom-osrs">Custom OSRS</a>
         <a class="hero__link" href="#visitors">Leave a comment / request a tool</a>
         <a class="hero__link" href="#donate">Donate to creator</a>
       </div>
@@ -1226,6 +1318,42 @@
       </div>
     </section>
 
+    <section class="hud-section" id="custom-osrs" aria-labelledby="custom-osrs-title">
+      <div class="hud-section__head">
+        <h2 class="hud-section__title" id="custom-osrs-title">Custom OSRS</h2>
+        <p class="hud-section__sub">GGdropman's own Old School private server. A full game with its own launcher that updates itself every time you open it.</p>
+      </div>
+      <div class="osrs">
+        <div class="osrs__intro">
+          <span class="osrs__badge">Free · Windows</span>
+          <p class="osrs__lead">
+            Old School with an action-RPG twist: real-time combat, a summoning skill, faster progression and
+            plenty of quality-of-life. Play solo in your own world, or join GGdropman's world with friends.
+          </p>
+          <ul class="osrs__features">
+            <li><strong>ActionCombat</strong>: hack-and-slash swings, target lock and auto-switch</li>
+            <li><strong>3rd-person camera</strong> with WASD movement and jumping</li>
+            <li><strong>Necromancy</strong>: raise minions that fight your target and revive</li>
+            <li><strong>3× XP</strong> on every skill, plus Double XP / Drops events</li>
+            <li><strong>GGcracker</strong>: 1/200 drop from anything, packed with loot</li>
+            <li><strong>Loot beams</strong> with item names, values and F to loot</li>
+            <li><strong>Rare drop alerts</strong> in chat, server-wide for the big ones</li>
+            <li><strong>Instant clue scrolls</strong>: open and get the reward</li>
+            <li><strong>Gothic skills menu</strong> and a hotbar UI with hotkeys</li>
+            <li><strong>GE hub</strong>: gilded altar, every Slayer master, GGdropman's skill reset</li>
+            <li><strong>Living world</strong>: bots that train and trade real GE offers</li>
+            <li><strong>Auto-updating launcher</strong>: Play solo or join a friend</li>
+          </ul>
+        </div>
+        <div class="osrs__side">
+          <h3>Get the game</h3>
+          <p>Windows · 110 MB download. The launcher fetches the rest of the game (about 500 MB) on first start, then keeps it updated.</p>
+          <a class="donate__btn osrs__btn" id="osrs-download" href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Download</a>
+          <p><button type="button" class="osrs__link" id="osrs-help">How to install</button> · Free, like every tool here.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="hud-section" id="visitors" aria-labelledby="visitors-title">
       <div class="hud-section__head">
         <h2 class="hud-section__title" id="visitors-title">Visitors</h2>
@@ -1369,6 +1497,25 @@
     </div>
   </div>
 
+  <div class="modal-overlay" id="osrs-modal" hidden>
+    <div class="modal" role="dialog" aria-labelledby="osrs-modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="osrs-modal-title">Installing Custom OSRS</h2>
+        <button type="button" class="modal-close" id="osrs-close" aria-label="Close">×</button>
+      </div>
+      <ol class="osrs-steps">
+        <li><a href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Download</a> the zip and unzip it somewhere with a few GB free.</li>
+        <li>Open <strong>Custom OSRS.exe</strong>. If Windows SmartScreen warns you, click <em>More info</em> then <em>Run anyway</em> (the app isn't signed by a company).</li>
+        <li>The first start downloads the game. After that it checks for updates every time you open it.</li>
+        <li>Pick <strong>Play solo</strong> for your own world, or <strong>Join friend</strong> to play in a friend's. Log in with any name and password to make your account.</li>
+      </ol>
+      <div class="osrs-modal-actions">
+        <a class="donate__btn osrs__btn" href="https://github.com/GGmodding/custom-osrs/releases/download/game/Custom-OSRS.zip">Download</a>
+        <a class="donate__btn donate__btn--discord" href="https://discord.gg/PTwyDTFyR" target="_blank" rel="noopener noreferrer">Help on Discord</a>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="soon-modal" hidden>
     <div class="modal" role="dialog" aria-labelledby="soon-title">
       <div class="modal-header">
@@ -1398,6 +1545,10 @@
       document.getElementById("credits-btn").addEventListener("click", () => openModal(creditsModal));
       document.getElementById("credits-close").addEventListener("click", () => closeModal(creditsModal));
       document.getElementById("soon-close").addEventListener("click", () => closeModal(soonModal));
+      const osrsModal = document.getElementById("osrs-modal");
+      document.getElementById("osrs-help").addEventListener("click", () => openModal(osrsModal));
+      document.getElementById("osrs-close").addEventListener("click", () => closeModal(osrsModal));
+      osrsModal.addEventListener("click", (e) => { if (e.target === osrsModal) closeModal(osrsModal); });
       creditsModal.addEventListener("click", (e) => { if (e.target === creditsModal) closeModal(creditsModal); });
       soonModal.addEventListener("click", (e) => { if (e.target === soonModal) closeModal(soonModal); });
       window.showComingSoon = () => openModal(soonModal);
@@ -1405,6 +1556,7 @@
         if (e.key === "Escape") {
           closeModal(creditsModal);
           closeModal(soonModal);
+          closeModal(osrsModal);
         }
       });
 
